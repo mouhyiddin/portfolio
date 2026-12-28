@@ -215,7 +215,15 @@ if (location.protocol.startsWith('http')) {
     if (!target.hasAttribute('tabindex')) target.tabIndex = -1; // le clavier reprend dans la section
     target.focus({ preventScroll: true });
   }));
-  // Arrivée depuis une autre page : le navigateur va d'abord à la section, puis on nettoie
-  if (document.readyState === 'complete') clean();
-  else addEventListener('load', () => setTimeout(clean));
+  // Arrivée depuis une autre page : on nettoie tout de suite et on va nous-mêmes à la section
+  const goal = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+  clean();
+  if (goal) {
+    const land = () => goal.scrollIntoView({ behavior: 'instant' });
+    land();
+    // Recaler une fois la page chargée, sauf si le visiteur a déjà bougé
+    const stop = new AbortController();
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((n) => addEventListener(n, () => stop.abort(), { passive: true, signal: stop.signal }));
+    addEventListener('load', () => { land(); stop.abort(); }, { signal: stop.signal });
+  }
 }
