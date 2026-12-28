@@ -227,3 +227,11 @@ if (location.protocol.startsWith('http')) {
     addEventListener('load', () => { land(); stop.abort(); }, { signal: stop.signal });
   }
 }
+
+// Équipe : sur téléphone, on part du cercle, au centre
+const crew = document.querySelector('.crew-view');
+if (crew) {
+  const center = () => { crew.scrollLeft = (crew.scrollWidth - crew.clientWidth) / 2; };
+  center();
+  matchMedia('(max-width: 800px)').addEventListener('change', center);
+}

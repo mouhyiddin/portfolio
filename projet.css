@@ -273,6 +273,7 @@
 .crew .ro { color: #ffb65c; }
 .crew .me { position: absolute; z-index: 1; left: 50%; top: 50%; translate: -50% -50%; display: grid; place-content: center; width: 290px; height: 290px; padding: 20px; border-radius: 50%; background: #f4f1ec; color: #111144; text-align: center; }
 .v2 .fin .crew .me * { text-align: center; }
+.crew-hint { display: none; }
 .v2 .fin .f-team { padding-bottom: 0; }
 
 /* Grilles d'images et de films */
@@ -337,9 +338,15 @@
   .f-play li p { grid-column: 2; }
   .nest > div { margin: calc(var(--n) * 92px) calc(var(--n) * 4%) calc(var(--n) * 14px); padding: 14px 16px; min-height: calc(560px - var(--n) * 106px); }
   .seq .self p { width: 66%; }
-  .crew { grid-template-columns: minmax(0, 1fr); }
-  .crew .me { position: static; order: -1; translate: none; margin: 0 var(--side) 30px; width: 230px; height: 230px; }
-  .crew > div:nth-child(n) { padding: 30px var(--side); }
+  /* Équipe : même schéma que sur ordinateur, le cercle au centre ; on glisse pour lire les côtés */
+  .v2 .fin .crew-hint { display: flex; align-items: center; gap: 12px; margin: 24px 0 0; font-weight: 700; }
+  .crew-hint svg { width: 40px; fill: none; stroke: #f98513; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .crew-view { margin: 16px calc(-1 * var(--side)) 0; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .crew { width: 700px; margin: 0; }
+  .crew > div:not(.me) { min-height: 235px; padding-block: 28px; }
+  .crew > div:nth-child(odd):not(.me) { padding-right: 112px; scroll-snap-align: start; }
+  .crew > div:nth-child(even) { padding-left: 124px; scroll-snap-align: end; }
+  .crew .me { width: 200px; height: 200px; scroll-snap-align: center; }
   .f-proof li { grid-template-columns: minmax(0, 1fr); }
   .f-games ul { gap: 30px 14px; }
   .f-games li:nth-child(n) { grid-column: span 6; }
